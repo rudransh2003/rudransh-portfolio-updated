@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/* Design tokens: change the palette here. */
+@theme {
+  --color-ink: #0a0a0f;
+  --color-ink-soft: #0e0e15;
+  --color-brand: #5f60fa; /* JIA brand indigo */
+  --color-brand-soft: #a6a7fc;
+  --color-glow: #22d3ee;
+
+  /* Card and control surfaces on the canvas (opaque: no blur while dragging). */
+  --color-surface: #101018;
+  --color-surface-raised: #15151f;
+  --color-surface-active: #14142c;
+  --color-surface-control: #1c1c28;
+  /* Canvas lines. */
+  /* edges must out-rank the grid: brighter than the dots, and long dashes so a
+     line never reads as another row of dots */
+  --color-edge: rgb(255 255 255 / 0.32);
+  /* close to React Flow's own dark dots (#555): clearly a canvas, still quiet */
+  --color-grid-dot: rgb(255 255 255 / 0.24);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* One line height for every display line: hero answer, stage questions, closing. */
+  --leading-display: 1.08;
+}
+
+/*
+  Text roles. Stick to these four so the page reads as one system:
+    text-white      primary: headings, active items
+    text-white/70   secondary: body copy, controls at rest
+    text-white/50   tertiary: meta, labels, hints (the floor for small text: AA on ink)
+    text-white/40   only for large display text or icons, never small copy
+*/
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(95 96 250 / 0.45);
+}
+
+/* One focus style for everything you can tab to. The outline follows each
+   element's own radius, so pills stay pills. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-soft);
+  outline-offset: 3px;
+}
+
+/* Small meta label: dates, section labels inside panels, counters. */
+@utility label {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.5);
+}
+
+/* Left edge of the page's content column (max-w-6xl + px-5 / md:px-8), for
+   overlays positioned against the full-width canvas. */
+@utility left-content {
+  left: calc(max(0px, (100% - 72rem) / 2) + 1.25rem);
+  @media (width >= 48rem) {
+    left: calc(max(0px, (100% - 72rem) / 2) + 2rem);
+  }
+}
+
+@layer components {
+  /* The one primary action style. Add .btn-sm for the compact size. */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium whitespace-nowrap text-ink transition hover:bg-white/85;
+  }
+  .btn-sm {
+    @apply gap-1.5 px-4 py-2 text-sm;
+  }
+  /* Round icon button: 32px hit area with a 16px icon. */
+  .icon-btn {
+    @apply rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30;
+  }
+  /* Floating panel over the canvas: library, detail sheet, controls bar. */
+  .panel {
+    @apply border border-white/10 bg-ink-soft/95 shadow-2xl shadow-black/40;
+  }
+}
+
+/* Text link: the underline draws in from the left on hover. */
+.link {
+  color: rgb(255 255 255 / 0.7);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    background-size 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms;
+}
+.link:hover {
+  color: #fff;
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}
+
+/* React Flow: blend into the dark section. */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__attribution a {
+  color: rgb(255 255 255 / 0.25);
+}
+.react-flow__node {
+  cursor: pointer;
+}
+.react-flow__node.draggable {
+  cursor: grab;
+}
+.react-flow__node.dragging {
+  cursor: grabbing;
+}
+
+/* Reordered cards glide to their new slot; never while being dragged. */
+.react-flow__node:not(.dragging) {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,29 @@
+import { Mail } from 'lucide-react'
+import { SocialLinks } from '../../components/SocialLinks'
+import { closing, interview } from '../../content/portfolio'
+import { linkProps } from '../../lib/links'
+import { StageHeader } from './StageHeader'
+
+// Stage 04: the interviewer asks if you have questions. You do.
+export function Questions() {
+  const stage = interview.stages[3]
+
+  return (
+    <section id={stage.id} className="relative mx-auto flex min-h-[90svh] w-full max-w-6xl flex-col justify-center px-5 py-28 md:px-8 md:py-40">
+      {/* tight on purpose: the muted question and its answer read as one exchange */}
+      <StageHeader stage={stage} muted className="mb-6 md:mb-8" />
+
+      <p className="text-5xl leading-display font-semibold tracking-tight text-white md:text-8xl">{closing.answer}</p>
+
+      <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href={closing.cta.href} {...linkProps(closing.cta.href)} className="btn-primary">
+          <Mail size={16} />
+          {closing.cta.label}
+        </a>
+        <SocialLinks />
+      </div>
+
+      <p className="mt-28 text-xs text-white/50">{closing.footer}</p>
+    </section>
+  )
+}
