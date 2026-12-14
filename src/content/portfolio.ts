@@ -6,7 +6,8 @@
   // ─────────────────────────────────────────────────────────────
   import type { ClosingContent, ExperienceContent, InterviewContent, JourneyContent, Profile, TechnicalContent, UiLabels } from '../types'
 
-  const EMAIL = 'mailto:singhchouhanrudransh@gmail.com'
+  export const contactEmail = 'singhchouhanrudransh@gmail.com'
+  const EMAIL = `mailto:${contactEmail}`
   // One label for every "write to me" button.
   const CONTACT = { label: 'Get in touch', href: EMAIL }
 
@@ -16,7 +17,7 @@
     company: 'Techdome',
     // Follows "Name, Role at Company." under the hero headline.
     intro:
-      'I ship AI voice interviews, hiring pipelines and sign-in end to end, in React + TypeScript and FastAPI (Python).',
+      'Real-time AI interviews, resilient hiring workflows and production systems. Full-stack developer at Techdome, building JustInterview.AI with React, TypeScript and FastAPI.',
     links: [
       { label: 'GitHub', href: 'https://github.com/rudransh2003', icon: 'github' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rudransh-singh-chouhan-b46b8b26b/', icon: 'linkedin' },
@@ -30,7 +31,7 @@
   // each section is one of its questions, and you answer.
   export const interview: InterviewContent = {
     answer:
-      'I build the interfaces where AI interviews people.',
+      'I build beyond the happy path.',
     scrollHint: "Scroll to see what I've shipped",
     stages: [
       { id: 'intro', number: '01', short: 'Introduce yourself', question: 'Introduce yourself.' },
@@ -187,7 +188,7 @@
   export const closing: ClosingContent = {
     answer: 'When do we start?',
     cta: CONTACT,
-    email: EMAIL.replace('mailto:', ''),
+    email: contactEmail,
     footer: '',
   }
 

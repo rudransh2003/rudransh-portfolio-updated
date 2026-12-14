@@ -1,6 +1,6 @@
 import { SocialLinks } from '../../components/SocialLinks'
+import { CopyEmailButton } from '../../components/CopyEmailButton'
 import { closing, interview } from '../../content/portfolio'
-import { linkProps } from '../../lib/links'
 import { StageHeader } from './StageHeader'
 
 // Stage 04: the interviewer asks if you have questions. You do.
@@ -15,15 +15,15 @@ export function Questions() {
       <p className="text-5xl leading-display font-semibold tracking-tight text-white md:text-8xl">{closing.answer}</p>
 
       <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={closing.cta.href} {...linkProps(closing.cta.href)} className="btn-primary">
+        <CopyEmailButton label={closing.cta.label} className="btn-primary">
           {closing.cta.label}
-        </a>
+        </CopyEmailButton>
         <SocialLinks includeEmail={false} />
       </div>
 
-      <a href={closing.cta.href} className="mt-6 w-fit text-white/70 underline-offset-4 hover:underline">
+      <CopyEmailButton label="Copy email address" className="mt-6 w-fit text-white/70 underline-offset-4 hover:underline">
         {closing.email}
-      </a>
+      </CopyEmailButton>
 
       <p className="mt-28 text-xs text-white/50">{closing.footer}</p>
     </section>

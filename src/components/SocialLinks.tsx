@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { FileText, Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { CopyEmailButton } from './CopyEmailButton'
 import { profile } from '../content/portfolio'
 import { linkProps } from '../lib/links'
 import type { LinkIcon } from '../types'
@@ -40,6 +41,14 @@ export function SocialLinks({
     <div className={clsx('flex items-center gap-1', className)}>
       {profile.links.map((l) => {
         if (!includeEmail && l.icon === 'email') return null
+
+        if (l.icon === 'email') {
+          return (
+            <CopyEmailButton key={l.label} label={l.label} className="icon-btn">
+              {ICONS[l.icon](size)}
+            </CopyEmailButton>
+          )
+        }
 
         return (
           <a key={l.label} href={l.href} {...linkProps(l.href)} aria-label={l.label} title={l.label} className="icon-btn">

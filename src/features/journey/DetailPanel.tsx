@@ -3,8 +3,8 @@ import clsx from 'clsx'
 import gsap from 'gsap'
 import { Mail, X } from 'lucide-react'
 import { useRef } from 'react'
+import { CopyEmailButton } from '../../components/CopyEmailButton'
 import { journey, ui } from '../../content/portfolio'
-import { linkProps } from '../../lib/links'
 import type { Step } from './layout'
 
 interface Props {
@@ -97,14 +97,9 @@ export function DetailPanel({ step, animate, onClose }: Props) {
           <p data-reveal className="mt-3 text-sm leading-relaxed text-white/70">
             {journey.end.summary}
           </p>
-          <a
-            data-reveal
-            href={journey.end.cta.href}
-            {...linkProps(journey.end.cta.href)}
-            className="btn-primary btn-sm mt-6 w-fit"
-          >
+          <CopyEmailButton data-reveal label={journey.end.cta.label} className="btn-primary btn-sm mt-6 w-fit">
             <Mail size={16} /> {journey.end.cta.label}
-          </a>
+          </CopyEmailButton>
         </>
       )}
     </aside>

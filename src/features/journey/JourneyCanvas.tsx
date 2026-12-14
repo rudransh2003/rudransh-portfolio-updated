@@ -116,9 +116,9 @@ export function JourneyCanvas({ pipeline, player, libraryOpen }: Props) {
   }, [focus, started, reducedMotion, setCenter, fitView, getNode, steps])
 
   // A node added or removed changes the graph's shape, and the library opening or
-  // closing changes the room it has: re-frame it (before the run starts).
+  // closing changes the room it has. The initial refit also waits for node measurement.
   const count = steps.length
-  const framed = useRef({ count, libraryOpen })
+  const framed = useRef({ count: -1, libraryOpen })
   useEffect(() => {
     if (started || (count === framed.current.count && libraryOpen === framed.current.libraryOpen)) return
     framed.current = { count, libraryOpen }
