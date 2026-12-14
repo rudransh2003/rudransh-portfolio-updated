@@ -21,7 +21,7 @@
     links: [
       { label: 'GitHub', href: 'https://github.com/rudransh2003', icon: 'github' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rudransh-singh-chouhan-b46b8b26b/', icon: 'linkedin' },
-      { label: 'Resume', href: '/resume.pdf', icon: 'resume' },
+      { label: 'Resume', href: 'https://drive.google.com/file/d/1mbHlR06G3WTveNIG8XbQmXEH1dxjS8Nf/view?usp=sharing', icon: 'resume' },
       { label: 'Email', href: EMAIL, icon: 'email' },
     ],
   }
