@@ -1,3 +1,4 @@
+import { Experience } from './features/experience/Experience'
 import { Hero } from './features/hero/Hero'
 import { Questions } from './features/interview/Questions'
 import { StageRail } from './features/interview/StageRail'
@@ -20,6 +21,7 @@ export default function App() {
       <Hero />
       <div id={STAGES_ID} className="relative z-10">
         <JourneySection />
+        <Experience />
         <TechnicalRound />
         <Questions />
       </div>

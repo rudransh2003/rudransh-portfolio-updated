@@ -79,7 +79,7 @@ function MilestoneNodeImpl({ id, data }: NodeProps<JourneyNode>) {
             ? 'border-white/10 bg-surface opacity-25 hover:opacity-60'
             : lit
               ? 'border-white/20 bg-surface-raised hover:border-white/35'
-              : 'border-white/10 bg-surface opacity-60 hover:opacity-90',
+              : 'border-white/20 bg-surface opacity-90 hover:opacity-100',
       )}
     >
       {date && <p className="label mb-2">{date}</p>}

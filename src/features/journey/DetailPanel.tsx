@@ -38,8 +38,8 @@ export function DetailPanel({ step, animate, onClose }: Props) {
       data-lenis-prevent
       className={clsx(
         'panel absolute z-10 flex flex-col overflow-y-auto p-6 [scrollbar-color:rgb(255_255_255/0.15)_transparent] [scrollbar-width:thin]',
-        // pb-24 on phones: the controls bar floats over the sheet's bottom edge
-        'inset-x-2 bottom-2 max-h-[55%] rounded-2xl pb-24 md:pb-6',
+        // bottom-20 on phones: the sheet sits above the floating controls bar
+        'inset-x-2 bottom-20 max-h-[55%] rounded-2xl',
         // right-40 leaves room for the fixed stage rail and its label
         'md:inset-x-auto md:top-20 md:right-40 md:bottom-24 md:max-h-none md:w-[420px]',
       )}

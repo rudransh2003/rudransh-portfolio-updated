@@ -21,6 +21,10 @@ export function Questions() {
         <SocialLinks includeEmail={false} />
       </div>
 
+      <a href={closing.cta.href} className="mt-6 w-fit text-white/70 underline-offset-4 hover:underline">
+        {closing.email}
+      </a>
+
       <p className="mt-28 text-xs text-white/50">{closing.footer}</p>
     </section>
   )

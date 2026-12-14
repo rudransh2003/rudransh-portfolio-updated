@@ -25,8 +25,7 @@ export function Hero() {
               {profile.name} <span className="text-white/50">· {profile.role}</span>
             </p>
             <h1 className="mt-3 min-h-[1.2em] text-4xl leading-display font-semibold tracking-tight text-white md:text-6xl">
-              <span className="sr-only">{interview.answer}</span>
-              <span data-answer-text aria-hidden />
+              <span data-answer-text>{interview.answer}</span>
               <span data-cursor aria-hidden className="ml-1 inline-block h-[0.85em] w-[2px] translate-y-[0.1em] bg-white/70 motion-safe:animate-pulse" />
             </h1>
 

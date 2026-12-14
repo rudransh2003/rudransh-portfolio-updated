@@ -87,5 +87,14 @@ export interface TechnicalContent {
 export interface ClosingContent {
   answer: string
   cta: { label: string; href: string }
+  email: string
   footer: string
+}
+
+export interface ExperienceContent {
+  title: string
+  educationTitle: string
+  education: { degree: string; school: string; date: string }
+  alsoTitle: string
+  also: string
 }

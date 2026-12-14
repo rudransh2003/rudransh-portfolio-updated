@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react'
 import clsx from 'clsx'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import type { InterviewStage } from '../../types'
 import { usePrefersReducedMotion } from '../journey/useJourneyPlayer'
 
@@ -61,9 +61,11 @@ export function StageHeader({
         )}
       >
         {stage.question.split(' ').map((word, i) => (
-          <span key={i} data-word className="mr-[0.25em] inline-block">
-            {word}
-          </span>
+          <Fragment key={i}>
+            <span data-word className="inline-block">
+              {word}
+            </span>{' '}
+          </Fragment>
         ))}
       </h2>
       {stage.subtitle && (
