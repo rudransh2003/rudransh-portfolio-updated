@@ -56,9 +56,11 @@ export function DetailPanel({ step, animate, onClose }: Props) {
 
       {m ? (
         <>
-          <p data-reveal className="label">
-            {m.date}
-          </p>
+          {m.date && (
+            <p data-reveal className="label">
+              {m.date}
+            </p>
+          )}
           <h3 data-reveal className="mt-3 pr-8 text-2xl font-semibold tracking-tight text-white">
             {m.title}
           </h3>

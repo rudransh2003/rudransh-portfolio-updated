@@ -1,4 +1,3 @@
-import { Mail } from 'lucide-react'
 import { SocialLinks } from '../../components/SocialLinks'
 import { closing, interview } from '../../content/portfolio'
 import { linkProps } from '../../lib/links'
@@ -17,10 +16,9 @@ export function Questions() {
 
       <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
         <a href={closing.cta.href} {...linkProps(closing.cta.href)} className="btn-primary">
-          <Mail size={16} />
           {closing.cta.label}
         </a>
-        <SocialLinks />
+        <SocialLinks includeEmail={false} />
       </div>
 
       <p className="mt-28 text-xs text-white/50">{closing.footer}</p>

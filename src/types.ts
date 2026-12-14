@@ -6,6 +6,7 @@ export type Focus = 'frontend' | 'backend' | 'fullstack'
 export interface Profile {
   name: string
   role: string
+  company?: string
   /** One or two sentences under the hero headline. */
   intro: string
   links: { label: string; href: string; icon: LinkIcon }[]
@@ -15,16 +16,16 @@ export type LinkIcon = 'github' | 'linkedin' | 'resume' | 'email'
 
 export interface Milestone {
   id: string
-  date: string
+  date?: string
   title: string
   /** One-liner shown on the canvas node. */
   short: string
   focus: Focus
   /** One sentence. */
   summary: string
-  /** 1–3 headline numbers shown as tiles at the top of the detail panel. */
+  /** Headline numbers shown as tiles at the top of the detail panel. */
   metrics: { value: string; label: string }[]
-  /** Key points: keep to three. */
+  /** Full contribution details shown in the detail panel. */
   built: string[]
   stack: string[]
   media?: { src: string; alt: string }

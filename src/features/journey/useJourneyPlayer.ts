@@ -81,7 +81,7 @@ export function useJourneyPlayer(stepCount: number, pipelineKey: string) {
   }, [])
 
   const restart = useCallback(() => setState(INITIAL), [])
-  const closePanel = useCallback(() => setState((s) => ({ ...s, panelOpen: false })), [])
+  const closePanel = useCallback(() => setState(INITIAL), [])
   const skipToEnd = useCallback(() => goTo(last), [goTo, last])
 
   // Fallback: if an edge never reports arrival (e.g. unmounted), arrive anyway.

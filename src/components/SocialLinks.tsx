@@ -27,14 +27,26 @@ const ICONS: Record<LinkIcon, (size: number) => ReactNode> = {
 }
 
 /** Profile links as icon buttons; the label is the accessible name and the hover tooltip. */
-export function SocialLinks({ size = 20, className }: { size?: number; className?: string }) {
+export function SocialLinks({
+  size = 20,
+  className,
+  includeEmail = true,
+}: {
+  size?: number
+  className?: string
+  includeEmail?: boolean
+}) {
   return (
     <div className={clsx('flex items-center gap-1', className)}>
-      {profile.links.map((l) => (
-        <a key={l.label} href={l.href} {...linkProps(l.href)} aria-label={l.label} title={l.label} className="icon-btn">
-          {ICONS[l.icon](size)}
-        </a>
-      ))}
+      {profile.links.map((l) => {
+        if (!includeEmail && l.icon === 'email') return null
+
+        return (
+          <a key={l.label} href={l.href} {...linkProps(l.href)} aria-label={l.label} title={l.label} className="icon-btn">
+            {ICONS[l.icon](size)}
+          </a>
+        )
+      })}
     </div>
   )
 }

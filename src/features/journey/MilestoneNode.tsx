@@ -82,7 +82,7 @@ function MilestoneNodeImpl({ id, data }: NodeProps<JourneyNode>) {
               : 'border-white/10 bg-surface opacity-60 hover:opacity-90',
       )}
     >
-      <p className="label mb-2">{date}</p>
+      {date && <p className="label mb-2">{date}</p>}
       {/* nodrag: pressing it must not start a drag; stopPropagation: nor open the node.
           Hidden while the journey plays: an edit would restart it. */}
       {state !== 'active' && state !== 'background' && (
