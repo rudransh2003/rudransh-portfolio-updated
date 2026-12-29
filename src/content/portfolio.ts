@@ -1,4 +1,4 @@
-  // ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
   //  ALL site copy lives in this file. Edit text here, and only here.
   //  The order of `journey.milestones` is the path the canvas plays first;
   //  `journey.categories` groups them in the canvas's library panel.
@@ -13,11 +13,11 @@
 
   export const profile: Profile = {
     name: 'Rudransh Singh Chouhan',
-    role: 'Full-Stack Developer',
+    role: 'Software Engineer',
     company: 'Techdome',
     // Follows "Name, Role at Company." under the hero headline.
     intro:
-      'Real-time AI interviews, resilient hiring workflows and production systems. Full-stack developer at Techdome, building JustInterview.AI with React, TypeScript and FastAPI.',
+      'I build production voice AI and LLM backends in Python and FastAPI, with React and TypeScript on the front. At Techdome, I built the AI phone screening agent for JustInterview.AI, from telephony and real-time speech to guardrails and human review.',
     links: [
       { label: 'GitHub', href: 'https://github.com/rudransh2003', icon: 'github' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rudransh-singh-chouhan-b46b8b26b/', icon: 'linkedin' },
@@ -60,7 +60,7 @@
       label: 'next',
       title: "What's next",
       summary:
-        'More of this: interfaces where realtime AI meets real people. Open to frontend and full-stack roles.',
+        'More of this: reliable AI products that solve real user problems. Open to AI, backend and full-stack roles.',
       cta: CONTACT,
     },
     // Library panel groups. Every milestone id should appear in exactly one group.
@@ -73,39 +73,49 @@
         id: 'techdome-sde',
         date: 'December 2025 – Present',
         title: 'Software Development Engineer | Techdome',
-        short: 'AI interviews, hiring workflows, sign-in & support',
+        short: 'AI voice agent, LLM orchestration & hiring workflows',
         focus: 'fullstack',
         summary:
-          'At Techdome, I build JustInterview.AI across the candidate interview experience, hiring pipeline builder, social and enterprise sign-in, candidate pipeline, and AI support chatbot.',
+          'At Techdome, I build JustInterview.AI: an AI voice agent that screens candidates by phone, and the hiring platform around it.',
         metrics: [
-          { value: '14', label: 'campus drives run on custom pipelines' },
+          { value: '14', label: 'campus drives supported by bulk screening' },
           { value: '5,000+', label: 'applicants screened through the platform, 20+ hires' },
           { value: '770+', label: 'tests covering the campus module' },
           { value: '500+', label: 'customer organisations with in-product support' },
         ],
         built: [
-          'Candidate flow for a live AI voice interview, from device check to the interview room, plus recording playback for recruiters.',
-          'LiveKit room that resumes the same interview after a drop or page refresh, within a short grace period.',
-          'Live proctoring over WebSockets, an in-browser recorder mixing mic and AI voice, and MediaSource playback for seekable WebM recordings.',
-          'Drag-and-drop hiring pipeline builder in React Flow, with validation for loops, gaps and missing thresholds.',
-          'Recruiter candidate pipeline with URL-synced filters, stale-response guards and keyboard navigation.',
-          'Google, Microsoft and LinkedIn SSO, Google One Tap and two-step verification, end to end.',
-          'Celery bulk screening, and an AI support chat that raises Jira Service Management tickets.',
+          'Built an AI voice agent end to end (LiveKit, Plivo) that phones candidates, captures recording consent, asks job-specific questions with contextual follow-ups and returns scored reports.',
+          'Designed code-controlled LLM orchestration: the model plans questions from the job description and resume and classifies replies, while code enforces call flow, limits and fallbacks.',
+          'Built real-time speech in English, Hindi and Hinglish with mid-call language switching, STT/TTS provider failover, adaptive end-of-turn detection and interruption handling.',
+          'Built explainable scoring: the LLM extracts and labels answers, such as notice period, then fixed rules score them.',
+          'Added guardrails in code: protected topics are blocked, and only complete, high-scoring calls that meet every criterion advance automatically. The rest go to human review, with audited overrides and no automatic rejection.',
+          'Made calls reliable with concurrency locks, idempotent event handling, retries and stuck-call recovery, and added Grafana dashboards and alerts for call outcomes, failures and p50/p95 reply latency.',
+          'Led customer onboarding calls, gathered feedback and planned enhancements with the product manager.',
+          'Diagnosed production issues on Azure with live logs and KQL queries, tracing dropped interviews and calls, slow interview starts, failing API endpoints and database connection exhaustion.',
+          'Built a visual hiring pipeline builder (React Flow) where recruiters connect screening, AI call, interview and assessment stages, with score rules that advance, hold or reject candidates and impact previews before edits.',
+          'Built a Celery bulk-screening pipeline for campus recruitment, and a GitHub Actions CI pipeline that runs tests and reports coverage on every pull request.',
+          'Built a provider-neutral ATS integration framework (Keka, Greenhouse, Zoho) with a shared sync engine.',
+          'Implemented Google, LinkedIn and Microsoft SSO and Google One Tap login/signup across frontend and backend.',
+          'Connected an AI support chatbot to Jira so users can raise tickets from chat.',
+          'Built the React/TypeScript flow for live AI voice interviews, with session resume after network drops, live proctoring over WebSockets and in-browser recording.',
         ],
         stack: [
+          'Python',
+          'FastAPI',
+          'LiveKit',
+          'Plivo',
+          'DeepSeek',
+          'Azure AI Foundry',
+          'Celery',
+          'Redis',
+          'PostgreSQL',
           'React',
           'TypeScript',
-          'LiveKit',
-          'WebSockets',
-          'MediaSource',
-          'Web Audio',
           'React Flow',
-          'FastAPI',
-          'Celery',
-          'Vitest',
-          'OAuth 2.0',
-          'OIDC',
-          'Jira Service Management',
+          'WebSockets',
+          'Grafana',
+          'KQL',
+          'GitHub Actions',
         ],
       },
       {
@@ -129,17 +139,13 @@
         title: 'Full Stack Developer Intern | Datacode',
         short: 'E-commerce, tax compliance & realtime collaboration',
         focus: 'fullstack',
-        summary: 'Built scalable frontend experiences and integrated secure, realtime workflows across e-commerce and tax compliance platforms.',
-        metrics: [
-          { value: '30%', label: 'faster page load time through frontend optimization' },
-          { value: '25%', label: 'fewer client-reported UI issues on the Tax Compliance platform' },
-        ],
+        summary: 'Built frontend and backend features across an e-commerce platform and a tax compliance platform.',
+        metrics: [],
         built: [
-          'Built and optimized a scalable React.js frontend for an e-commerce platform, improving page load time by 30% through component optimization, Redux Toolkit state management, and lazy loading.',
-          'Designed and implemented responsive, cross-browser UIs for a Tax Compliance platform, enhancing user satisfaction and reducing client-reported UI issues by 25%.',
-          'Integrated RESTful APIs with secure JWT-based authentication flows and enabled real-time collaboration features using Socket.IO, improving customer–CA/CS professional interaction efficiency.',
+          'Led development of Dolphin, an e-commerce platform for electronics, with a React.js frontend and an Express.js and PostgreSQL backend, including secure REST endpoints for authentication and orders.',
+          'Built frontend and backend features for Tax-Rules, a tax compliance platform, including REST API integration and real-time interaction with CA/CS professionals.',
         ],
-        stack: ['React.js', 'Redux Toolkit', 'REST APIs', 'JWT', 'Socket.IO'],
+        stack: ['React.js', 'Redux Toolkit', 'Express.js', 'PostgreSQL', 'REST APIs', 'JWT', 'Socket.IO'],
       },
     ],
   }
@@ -147,13 +153,24 @@
   export const technical: TechnicalContent = {
     groups: [
       {
+        focus: 'backend',
+        title: 'AI & Voice',
+        skills: [
+          { name: 'LLM orchestration', proof: 'Question planning and reply classification with DeepSeek on Azure, inside a call flow controlled by code.' },
+          { name: 'Voice agents', proof: 'LiveKit and Plivo phone calls with turn detection, interruption handling and stuck-call recovery.' },
+          { name: 'Streaming STT/TTS', proof: 'Gemini, Deepgram, Sarvam and ElevenLabs, with failover between providers.' },
+          { name: 'Context engineering', proof: 'Job description, resume and recruiter instructions assembled into each call.' },
+          { name: 'Structured extraction + guardrails', proof: 'Spoken answers turned into values for rule-based scoring, with protected topics blocked in code.' },
+        ],
+      },
+      {
         focus: 'frontend',
         title: 'Frontend',
         skills: [
           { name: 'React + TypeScript', proof: 'Billing, jobs, teams and interview screens for a production hiring platform.' },
           { name: 'React Flow', proof: 'The drag-and-drop hiring pipeline builder, with validation and free stage ordering.' },
           { name: 'Media in the browser', proof: 'MediaRecorder and Web Audio for mixed recordings, MediaSource for seekable WebM playback.' },
-          { name: 'Auth flows', proof: 'Google, Microsoft and LinkedIn SSO, One Tap, two-step verification.' },
+          { name: 'Auth flows', proof: 'Google, Microsoft and LinkedIn SSO, plus Google One Tap login and signup.' },
           { name: 'Data + state', proof: 'URL-driven filters, stale-response guards and batched bulk actions on large candidate lists.' },
           { name: 'Real-time UI', proof: 'LiveKit and WebSockets for live interviews and proctoring; Socket.IO for collaboration.' },
           { name: 'Testing', proof: 'Vitest for UI logic, from pipeline ordering rules to billing helpers.' },
@@ -164,8 +181,10 @@
         title: 'Backend',
         skills: [
           { name: 'FastAPI + PostgreSQL', proof: 'REST APIs for sign-in, bulk screening and ATS integrations.' },
-          { name: 'Celery + Redis', proof: 'Background workers tuned from 65%+ idle CPU down to 20–40%.' },
+          { name: 'Celery + Redis', proof: 'Bulk candidate screening for 14 campus drives and 5,000+ applicants.' },
           { name: 'Node.js + Express', proof: 'REST endpoints for authentication and order management at Datacode.' },
+          { name: 'Azure + observability', proof: 'Live logs and KQL to trace production issues; Grafana dashboards and alerts for AI calls.' },
+          { name: 'CI + testing', proof: 'GitHub Actions running tests and coverage on every pull request, with Pytest, Jest and Cypress.' },
           { name: 'Stripe', proof: 'Paid trials, annual plans and coupons.' },
         ],
       },
